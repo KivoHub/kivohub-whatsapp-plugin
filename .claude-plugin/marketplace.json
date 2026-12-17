@@ -1,0 +1,24 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "kivohub-whatsapp-marketplace",
+  "owner": {
+    "name": "KivoHub",
+    "email": "contato@kivohub.ai",
+    "url": "https://kivohub.ai"
+  },
+  "metadata": {
+    "description": "Plugin gratuito de WhatsApp MCP do KivoHub para Claude e OpenAI Codex.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "kivohub-whatsapp",
+      "source": "./",
+      "description": "Conecte seu WhatsApp grátis (QR Code ou API oficial) para ler, buscar, transcrever áudios, organizar conversas, resumir grupos, gerar relatórios e enviar mensagens individuais com segurança.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "homepage": "https://kivohub.ai/whatsapp-mcp",
+      "keywords": ["whatsapp", "mcp", "kivohub", "briefing", "triage", "groups", "reports"]
+    }
+  ]
+}

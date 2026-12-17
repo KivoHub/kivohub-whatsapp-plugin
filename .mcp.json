@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kivohub-whatsapp": {
+      "type": "http",
+      "url": "https://wa-mcp.kivohub.ai/mcp"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "manifest_version": "0.3",
+  "name": "kivohub-whatsapp",
+  "display_name": "KivoHub WhatsApp MCP (Gratuito)",
+  "version": "1.0.0",
+  "description": "Conecte seu WhatsApp grátis via KivoHub MCP para ler, buscar, transcrever áudios, organizar conversas, acompanhar grupos, gerar relatórios e enviar mensagens individuais com segurança.",
+  "author": {
+    "name": "KivoHub",
+    "email": "contato@kivohub.ai",
+    "url": "https://kivohub.ai"
+  },
+  "homepage": "https://kivohub.ai/whatsapp-mcp",
+  "documentation": "https://console.kivohub.ai/mcp",
+  "support": "https://kivohub.ai/whatsapp-mcp#suporte",
+  "icon": "assets/logo.svg",
+  "license": "MIT",
+  "server": {
+    "type": "http",
+    "url": "https://wa-mcp.kivohub.ai/mcp",
+    "headers": {
+      "Authorization": "Bearer ${user_config.api_key}"
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "API Key do KivoHub (wa_live_...)",
+      "description": "Gere gratuitamente em https://console.kivohub.ai/mcp (botão Gerar chave MCP).",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "keywords": ["whatsapp", "mcp", "kivohub", "productivity"]
+}

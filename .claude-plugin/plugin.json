@@ -1,0 +1,16 @@
+{
+  "name": "kivohub-whatsapp",
+  "version": "1.0.0",
+  "description": "WhatsApp MCP gratuito do KivoHub: leia e busque mensagens, transcreva áudios sob demanda, organize conversas, acompanhe grupos, gere relatórios e envie mensagens individuais com segurança.",
+  "author": {
+    "name": "KivoHub",
+    "email": "contato@kivohub.ai",
+    "url": "https://kivohub.ai"
+  },
+  "homepage": "https://kivohub.ai/whatsapp-mcp",
+  "repository": "https://github.com/KivoHub/kivohub-whatsapp-plugin",
+  "license": "MIT",
+  "keywords": ["whatsapp", "mcp", "kivohub", "claude", "codex"],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills"
+}

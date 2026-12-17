@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kivohub-whatsapp",
+  "version": "1.0.0",
+  "description": "Conecte seu WhatsApp grátis (QR Code ou API oficial) via KivoHub MCP para ler, buscar, transcrever áudios, organizar conversas, acompanhar grupos, gerar relatórios e enviar mensagens individuais com segurança.",
+  "author": {
+    "name": "KivoHub",
+    "email": "contato@kivohub.ai",
+    "url": "https://kivohub.ai"
+  },
+  "homepage": "https://kivohub.ai/whatsapp-mcp",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "KivoHub WhatsApp",
+        "shortDescription": "WhatsApp gratuito via MCP",
+        "longDescription": "Conecte seu WhatsApp via QR Code (100% gratuito no console.kivohub.ai) ou reutilize seu número oficial da Meta/Gupshup. Leia e busque mensagens dos últimos 30 dias, transcreva áudios sob demanda, organize conversas com tags/triagem/notas, resuma grupos, gere relatórios de atividade e envie mensagens individuais após confirmação explícita. Não suporta disparos em massa.",
+        "developerName": "KivoHub",
+        "category": "Productivity",
+        "capabilities": [
+          "Ler e buscar mensagens do WhatsApp",
+          "Transcrever áudios sob demanda",
+          "Organizar conversas (tags, triagem, notas)",
+          "Resumir grupos e gerar relatórios",
+          "Enviar mensagens individuais com confirmação"
+        ],
+        "websiteURL": "https://kivohub.ai/whatsapp-mcp",
+        "supportURL": "https://kivohub.ai/whatsapp-mcp#suporte",
+        "privacyPolicyURL": "https://kivohub.ai/privacidade#whatsapp-mcp",
+        "termsOfServiceURL": "https://kivohub.ai/termos",
+        "defaultPrompt": [
+          "Faça um briefing das minhas conversas de WhatsApp nas últimas 24h destacando quem está sem resposta.",
+          "Resuma o que foi decidido hoje nos meus grupos ativos do WhatsApp.",
+          "Gere um relatório dos últimos 7 dias do meu WhatsApp com volume diário, horários de pico e tempo médio de resposta."
+        ],
+        "composerIcon": "./assets/logo.svg",
+        "logo": "./assets/logo.svg"
+      },
+      "publication": {
+        "release_notes": "Lançamento inicial: 20 ferramentas de WhatsApp MCP (leitura, busca, transcrição de áudio, organização, grupos, relatórios e envio individual seguro) + 5 skills."
+      }
+    }
+  }
+}
