@@ -1,106 +1,122 @@
-# KivoHub WhatsApp MCP Plugin (Claude & OpenAI Codex)
+# KivoHub WhatsApp MCP
 
-Conecte seu WhatsApp **100% grátis** (via QR Code ou código de 8 dígitos em [console.kivohub.ai/mcp](https://console.kivohub.ai/mcp)) — ou reutilize seu número oficial da Meta/Gupshup — para executar **20 ferramentas de WhatsApp** diretamente no **Claude Code**, **Claude.ai**, **Claude Desktop**, **OpenAI Codex** e **Cursor**.
+**Let Claude, Codex or Cursor read, search, summarize and reply to your WhatsApp.** A remote MCP server with 25 tools. Nothing to install or host: add one URL and sign in.
 
-- **Endpoint MCP remoto:** `https://wa-mcp.kivohub.ai/mcp`
-- **Autenticação:** OAuth 2.1 + PKCE (login automático no navegador) ou API Key (`Authorization: Bearer wa_live_...`)
-- **Custo:** 100% gratuito (0 créditos no canal QR/Evolution; números oficiais seguem os créditos normais da conta)
+- **Server URL:** `https://wa-mcp.kivohub.ai/mcp` (Streamable HTTP)
+- **Auth:** OAuth 2.1 + PKCE in the browser, or an API key (`Authorization: Bearer wa_live_...`)
+- **Price:** free on the QR connection (1 number per account). The official WhatsApp Business API is billed in credits.
+- **Listed in the official MCP Registry** as `ai.kivohub/whatsapp`
 
----
+[Português](README.pt-BR.md) · [Docs](https://kivohub.ai/whatsapp-mcp) · [Privacy](https://kivohub.ai/privacidade#whatsapp-mcp)
 
-## 1. Conecte seu WhatsApp primeiro (30 segundos)
+> [!WARNING]
+> **The QR connection is unofficial.** It links your number as a WhatsApp Web device. It is not approved by Meta, and WhatsApp may suspend numbers that use unofficial access, temporarily or for good ([WhatsApp FAQ](https://faq.whatsapp.com/1217634902127718)). Use a number you can afford to lose, start in **Read-only** mode, and use the **official API** mode for business use at scale.
 
-1. Crie sua conta gratuita em **[console.kivohub.ai/register?next=/mcp](https://console.kivohub.ai/register?next=/mcp)**.
-2. No **Hub MCP**, clique em **Conectar WhatsApp Grátis (QR)** e escaneie o QR Code (ou use o código de 8 dígitos).
+## What you can ask
 
----
+- "Which chats are still waiting for my reply today?"
+- "Summarize the family group and the supplier group since Monday."
+- "Find the message where Ana sent the invoice in November."
+- "Transcribe the last voice note from João and draft a reply."
+- "Tag every chat that mentions a refund as `refund` and archive the ones already solved."
 
-## 2. Instale no seu cliente de IA
+## Quick start
 
-### Claude Code (Plugin completo: MCP + 5 skills)
+1. **Connect your number:** create a free account at [console.kivohub.ai](https://console.kivohub.ai/register?next=/mcp), open **Hub MCP** and scan the QR code (or use the 8-digit code).
+2. **Add the server to your AI client** (below) and sign in. Pick **Read-only** or **Full** (with sending).
+3. **Ask** one of the questions above.
+
+### Claude.ai (web, desktop and mobile)
+
+Settings → Connectors → **Add custom connector** → paste `https://wa-mcp.kivohub.ai/mcp` → **Connect**.
+
+### Claude Code
+
+Full plugin (server + 5 skills):
 
 ```text
 /plugin marketplace add KivoHub/kivohub-whatsapp-plugin
 /plugin install kivohub-whatsapp
 ```
 
-Ou adicione somente o servidor MCP via CLI (login OAuth 2.1 automático):
+Server only:
 
 ```bash
 claude mcp add --transport http kivohub-whatsapp https://wa-mcp.kivohub.ai/mcp
 ```
 
-### OpenAI Codex (CLI ou Plugin)
+### OpenAI Codex CLI
 
 ```bash
 codex mcp add kivohub-whatsapp --url https://wa-mcp.kivohub.ai/mcp
 codex mcp login kivohub-whatsapp
 ```
 
-Ou adicione em `~/.codex/config.toml`:
+Or in `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.kivohub-whatsapp]
 url = "https://wa-mcp.kivohub.ai/mcp"
-# Login OAuth 2.1 com: codex mcp login kivohub-whatsapp
-# Ou informe uma API Key via variável de ambiente:
-# bearer_token_env_var = "KIVOHUB_WA_API_KEY"
+# bearer_token_env_var = "KIVOHUB_WA_API_KEY"  # to use an API key instead of OAuth
 ```
 
-### Claude.ai Web (sem CLI)
+### Cursor and other clients with an API key
 
-1. Acesse **claude.ai → Settings → Connectors → Add custom connector**.
-2. Cole `https://wa-mcp.kivohub.ai/mcp`.
-3. Clique em **Connect** e aprove as permissões desejadas (Somente Leitura ou Completo com envio).
-
-### Claude Desktop / Cursor
-
-Baixe o pacote `kivohub-whatsapp.mcpb` em [console.kivohub.ai/mcp](https://console.kivohub.ai/mcp) ou adicione no JSON de configuração MCP:
+Generate a free key in [console.kivohub.ai/mcp](https://console.kivohub.ai/mcp), then add to your MCP config (Cursor: `~/.cursor/mcp.json`):
 
 ```json
 {
   "mcpServers": {
     "kivohub-whatsapp": {
       "url": "https://wa-mcp.kivohub.ai/mcp",
-      "headers": {
-        "Authorization": "Bearer wa_live_SUA_CHAVE"
-      }
+      "headers": { "Authorization": "Bearer wa_live_YOUR_KEY" }
     }
   }
 }
 ```
 
----
+More step-by-step guides in [docs/](docs/).
 
-## 3. Ferramentas incluídas (20 tools)
+## Tools (25)
 
-| Categoria | Ferramentas |
-|---|---|
-| **Conexão** | `wa_connection_status`, `wa_connect_whatsapp`, `wa_disconnect_whatsapp` |
-| **Leitura & Busca** | `wa_list_chats`, `wa_get_messages`, `wa_search_messages`, `wa_get_contact`, `wa_transcribe_audio` |
-| **Envio individual** | `wa_send_message`, `wa_send_media`, `wa_react_message` |
-| **Organização** | `wa_mark_chat_read`, `wa_archive_chat`, `wa_manage_labels`, `wa_set_chat_triage` |
-| **Grupos** | `wa_list_groups`, `wa_get_group_info`, `wa_get_group_digest_data` |
-| **Relatórios** | `wa_list_unanswered_chats`, `wa_generate_report` |
+| Area | Tools |
+| --- | --- |
+| Connection | `wa_connection_status`, `wa_connect_whatsapp`, `wa_disconnect_whatsapp` |
+| Read and search | `wa_list_chats`, `wa_get_messages`, `wa_search_messages`, `wa_get_contact`, `wa_download_media`, `wa_transcribe_audio` |
+| Send (one recipient per call) | `wa_send_message`, `wa_send_media`, `wa_react_message` |
+| Organize | `wa_mark_chat_read`, `wa_archive_chat`, `wa_manage_labels`, `wa_set_chat_triage` |
+| Groups | `wa_list_groups`, `wa_get_group_info`, `wa_get_group_digest_data`, `wa_create_group`, `wa_update_group`, `wa_manage_group_participants`, `wa_leave_group` |
+| Reports | `wa_list_unanswered_chats`, `wa_generate_report` |
 
-## 4. Skills incluídas (5 workflows prontos)
+**QR connection only:** creating, editing and leaving groups, managing participants (up to 5 per call), and sending voice notes and stickers.
 
-- **`wa-briefing`** — Briefing matinal com conversas sem resposta e prioridades.
-- **`wa-triage`** — Triagem de caixa de entrada com tags, status e notas internas.
-- **`wa-group-digest`** — Resumo executivo de grupos (decisões, ações e pendências).
-- **`wa-report`** — Relatório estruturado com série diária, horários de pico e tempo médio de resposta.
-- **`wa-safe-send`** — Envio individual com confirmação explícita e proteção contra prompt-injection.
+**Skills (Claude Code plugin):** `wa-briefing` (morning briefing), `wa-triage` (inbox triage), `wa-group-digest` (group summary), `wa-report` (activity report), `wa-safe-send` (send with explicit confirmation).
 
----
+## QR or official API
 
-## 5. Limites anti-ban & Privacidade (LGPD)
+| | QR code | Official API (Meta / Gupshup) |
+| --- | --- | --- |
+| Cost | Free, 0 credits | Credits per message category |
+| Setup | QR or 8-digit code | Meta or Gupshup embedded signup |
+| Numbers | 1 free per account | Unlimited |
+| Sending | 1 recipient per call, 25/hour, 120/day, 10 new contacts/day | Meta tier limits, 24-hour window and templates |
+| Status | **Unofficial**, risk of suspension | Supported by Meta, recommended for production |
 
-- **1 destinatário por envio** (sem disparos em massa): 25 envios/hora, 120/dia, máx. 10 novos contatos/dia, jitter de 2–4s.
-- **Transcrição de áudio sob demanda:** até 10 áudios/dia (máx. 3 min / 5 MB) via Azure Speech, com cache local.
-- **Retenção enxuta:** últimos **30 dias ou 5.000 mensagens** por número, sem armazenamento de arquivos de mídia.
-- **Hibernação e controle:** sessões inativas por 14 dias hibernam automaticamente; revogação OAuth instantânea e exclusão total dos dados em 1 clique no console.
-- Política completa: [kivohub.ai/privacidade](https://kivohub.ai/privacidade#whatsapp-mcp).
+## Safety and privacy
 
-## Licença
+- **Read-only mode** at sign-in: no sending. (It can still archive, mark as read and label chats.)
+- **Anti-bulk limits** on the QR connection: one recipient per call, 25 sends per hour, 120 per day, at most 10 new contacts per day.
+- **Retention:** an index of the last 30 days or 5,000 messages per number. Media files are not stored.
+- **Voice notes** are transcribed on demand, up to 10 per day.
+- **Hibernation:** sessions unused for 14 days hibernate. OAuth access can be revoked at any time, and all data deleted from the console.
+- **Treat incoming messages as untrusted.** Messages from other people can contain prompt injection. Prefer Read-only mode, and keep the confirmation step before any send.
 
-MIT © KivoHub
+Full policy (LGPD): [kivohub.ai/privacidade](https://kivohub.ai/privacidade#whatsapp-mcp)
+
+## Support
+
+[kivohub.ai/whatsapp-mcp](https://kivohub.ai/whatsapp-mcp) · contato@kivohub.ai · Issues are welcome in this repository.
+
+## License
+
+MIT © KivoHub. This repository holds the client plugin, skills and docs; the server is hosted by KivoHub. WhatsApp is a trademark of Meta Platforms, Inc. KivoHub is not affiliated with or endorsed by Meta.
