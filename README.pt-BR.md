@@ -1,6 +1,6 @@
 # KivoHub WhatsApp MCP
 
-**Deixe o Claude, o Codex ou o Cursor ler, buscar, resumir e responder o seu WhatsApp.** Um servidor MCP remoto com 25 ferramentas. Nada para instalar ou hospedar: basta adicionar um endereço e entrar.
+**Deixe o Claude, o Codex ou o Cursor ler, buscar, resumir e responder o seu WhatsApp.** Um servidor MCP remoto com 28 ferramentas. Nada para instalar ou hospedar: basta adicionar um endereço e entrar.
 
 - **Endereço do servidor:** `https://wa-mcp.kivohub.ai/mcp` (Streamable HTTP)
 - **Autenticação:** OAuth 2.1 + PKCE no navegador, ou chave de API (`Authorization: Bearer wa_live_...`)
@@ -77,7 +77,7 @@ Gere uma chave grátis em [console.kivohub.ai/mcp](https://console.kivohub.ai/mc
 
 Guias passo a passo em [docs/](docs/).
 
-## Ferramentas (25)
+## Ferramentas (28)
 
 | Área | Ferramentas |
 | --- | --- |
@@ -87,6 +87,7 @@ Guias passo a passo em [docs/](docs/).
 | Organização | `wa_mark_chat_read`, `wa_archive_chat`, `wa_manage_labels`, `wa_set_chat_triage` |
 | Grupos | `wa_list_groups`, `wa_get_group_info`, `wa_get_group_digest_data`, `wa_create_group`, `wa_update_group`, `wa_manage_group_participants`, `wa_leave_group` |
 | Relatórios | `wa_list_unanswered_chats`, `wa_generate_report` |
+| Conta e créditos | `wa_account_status`, `wa_rewards_status`, `wa_promote_connector` |
 
 **Só na conexão por QR:** criar, editar e sair de grupos, gerenciar participantes (até 5 por chamada) e enviar mensagem de voz e figurinha.
 

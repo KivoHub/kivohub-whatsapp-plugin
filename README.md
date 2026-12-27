@@ -1,6 +1,6 @@
 # KivoHub WhatsApp MCP
 
-**Let Claude, Codex or Cursor read, search, summarize and reply to your WhatsApp.** A remote MCP server with 25 tools. Nothing to install or host: add one URL and sign in.
+**Let Claude, Codex or Cursor read, search, summarize and reply to your WhatsApp.** A remote MCP server with 28 tools. Nothing to install or host: add one URL and sign in.
 
 - **Server URL:** `https://wa-mcp.kivohub.ai/mcp` (Streamable HTTP)
 - **Auth:** OAuth 2.1 + PKCE in the browser, or an API key (`Authorization: Bearer wa_live_...`)
@@ -77,7 +77,7 @@ Generate a free key in [console.kivohub.ai/mcp](https://console.kivohub.ai/mcp),
 
 More step-by-step guides in [docs/](docs/).
 
-## Tools (25)
+## Tools (28)
 
 | Area | Tools |
 | --- | --- |
@@ -87,6 +87,7 @@ More step-by-step guides in [docs/](docs/).
 | Organize | `wa_mark_chat_read`, `wa_archive_chat`, `wa_manage_labels`, `wa_set_chat_triage` |
 | Groups | `wa_list_groups`, `wa_get_group_info`, `wa_get_group_digest_data`, `wa_create_group`, `wa_update_group`, `wa_manage_group_participants`, `wa_leave_group` |
 | Reports | `wa_list_unanswered_chats`, `wa_generate_report` |
+| Account and credits | `wa_account_status`, `wa_rewards_status`, `wa_promote_connector` |
 
 **QR connection only:** creating, editing and leaving groups, managing participants (up to 5 per call), and sending voice notes and stickers.
 
