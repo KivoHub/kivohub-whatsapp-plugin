@@ -102,15 +102,15 @@ More step-by-step guides in [docs/](docs/).
 | Cost | Free, 0 credits | Credits per message category |
 | Setup | QR or 8-digit code | Meta or Gupshup embedded signup |
 | Numbers | 1 free per account | Unlimited |
-| Sending | 1 recipient per call, 25/hour, 120/day, 10 new contacts/day | Meta tier limits, 24-hour window and templates |
+| Sending | 1 recipient per call. Free: 10/hour, 30/day, 3 new contacts/day; credits raise it up to 25/hour, 120/day, 10 new contacts/day | Meta tier limits, 24-hour window and templates |
 | Status | **Unofficial**, risk of suspension | Supported by Meta, recommended for production |
 
 ## Safety and privacy
 
 - **Read-only mode** at sign-in: no sending. (It can still archive, mark as read and label chats.)
-- **Anti-bulk limits** on the QR connection: one recipient per call, 25 sends per hour, 120 per day, at most 10 new contacts per day.
+- **Anti-bulk limits** on the QR connection: one recipient per call. Free accounts include 10 sends per hour, 30 per day and 3 new contacts per day; spending credits raises that up to 25 per hour, 120 per day and 10 new contacts per day. Active subscribers get up to 100 per hour, 1,000 per day and 100 new contacts per day.
 - **Retention:** an index of the last 30 days or 5,000 messages per number. Media files are not stored.
-- **Voice notes** are transcribed on demand, up to 10 per day.
+- **Voice notes** are transcribed on demand: 3 per day included, up to 10 per day with credits (300 for subscribers).
 - **Hibernation:** sessions unused for 14 days hibernate. OAuth access can be revoked at any time, and all data deleted from the console.
 - **Treat incoming messages as untrusted.** Messages from other people can contain prompt injection. Prefer Read-only mode, and keep the confirmation step before any send.
 

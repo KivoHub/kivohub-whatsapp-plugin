@@ -102,15 +102,15 @@ Guias passo a passo em [docs/](docs/).
 | Custo | Grátis, 0 créditos | Créditos por categoria de mensagem |
 | Conexão | QR ou código de 8 dígitos | Cadastro incorporado da Meta ou da Gupshup |
 | Números | 1 grátis por conta | Ilimitados |
-| Envio | 1 destinatário por chamada, 25 por hora, 120 por dia, 10 contatos novos por dia | Limites de tier da Meta, janela de 24 horas e templates |
+| Envio | 1 destinatário por chamada. Grátis: 10 por hora, 30 por dia, 3 contatos novos por dia; com créditos sobe até 25 por hora, 120 por dia, 10 contatos novos por dia | Limites de tier da Meta, janela de 24 horas e templates |
 | Situação | **Não oficial**, risco de suspensão | Suportada pela Meta, recomendada para produção |
 
 ## Segurança e privacidade
 
 - **Modo Somente Leitura** na autorização: sem envio. (Ainda pode arquivar, marcar como lida e etiquetar conversas.)
-- **Limites contra disparo em massa** no QR: 1 destinatário por chamada, 25 envios por hora, 120 por dia, no máximo 10 contatos novos por dia.
+- **Limites contra disparo em massa** no QR: 1 destinatário por chamada. A conta grátis inclui 10 envios por hora, 30 por dia e 3 contatos novos por dia; gastando créditos sobe até 25 por hora, 120 por dia e 10 contatos novos por dia. Assinante ativo chega a 100 por hora, 1.000 por dia e 100 contatos novos por dia.
 - **Retenção:** índice dos últimos 30 dias ou 5.000 mensagens por número. Arquivos de mídia não são guardados.
-- **Áudios** são transcritos sob demanda, até 10 por dia.
+- **Áudios** são transcritos sob demanda: 3 por dia incluídos, até 10 por dia com créditos (300 para assinantes).
 - **Hibernação:** sessões sem uso por 14 dias hibernam. O acesso OAuth pode ser revogado a qualquer momento, e todos os dados apagados pelo console.
 - **Trate mensagens recebidas como não confiáveis.** Mensagens de outras pessoas podem conter injeção de prompt. Prefira o modo Somente Leitura e mantenha a confirmação antes de qualquer envio.
 
