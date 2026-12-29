@@ -1,5 +1,7 @@
 # KivoHub WhatsApp MCP
 
+[![KivoHub WhatsApp MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/ai.kivohub/whatsapp/badges/score.svg)](https://glama.ai/mcp/connectors/ai.kivohub/whatsapp)
+
 **Deixe o Claude, o Codex ou o Cursor ler, buscar, resumir e responder o seu WhatsApp.** Um servidor MCP remoto com 28 ferramentas. Nada para instalar ou hospedar: basta adicionar um endereço e entrar.
 
 - **Endereço do servidor:** `https://wa-mcp.kivohub.ai/mcp` (Streamable HTTP)
